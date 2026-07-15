@@ -20,4 +20,15 @@ body {
   font-family: var(--font-sans);
   background-color: #f8fafc;
   color: #0f172a;
+  user-select: none; /* Block selection on the main layout */
+  -webkit-user-select: none;
+}
+
+/* Prevent printing of the page */
+@media print {
+  html, body, #root, * {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
 }
