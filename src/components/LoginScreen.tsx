@@ -3,7 +3,7 @@ import { UserRole } from '../types';
 import { HardHat, Shield, Compass, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 interface LoginScreenProps {
-  onLogin: (role: UserRole) => void;
+  onLogin: (role: UserRole, canDownload: boolean) => void;
 }
 
 export default function LoginScreen({ onLogin }: LoginScreenProps) {
@@ -61,10 +61,19 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
 
     // Simulate a brief secure verification delay
     setTimeout(() => {
-      if (password === 'modignani@2026') {
-        onLogin(selectedRole);
+      const trimmedPassword = password.trim();
+      if (selectedRole === 'impresa' && trimmedPassword === 'vanni@2026') {
+        // Impresa logged in with full download/print capabilities
+        onLogin(selectedRole, true);
+      } else if (trimmedPassword === 'modignani@2026') {
+        // Any role logged in with read-only restriction
+        onLogin(selectedRole, false);
       } else {
-        setError('Password errata. Riprova.');
+        if (selectedRole === 'impresa') {
+          setError('Password errata. Per l\'Impresa usa "vanni@2026" (per abilitare i download) o "modignani@2026" (Sola Lettura).');
+        } else {
+          setError('Password errata. Per DL e CSE la password è "modignani@2026" (Sola Lettura).');
+        }
         setIsSubmitting(false);
       }
     }, 400);
@@ -162,7 +171,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
                     <label htmlFor="password-input" className="block text-sm font-medium text-slate-300">
                       2. Inserisci la Password di Accesso
                     </label>
-                    <span className="text-xs text-slate-500 font-mono">Unica per tutti gli account</span>
+                    <span className="text-xs text-slate-500 font-mono">
+                      {selectedRole === 'impresa' ? 'vanni@2026 o modignani@2026' : 'modignani@2026'}
+                    </span>
                   </div>
                   
                   <div className="relative rounded-md shadow-sm">
@@ -220,8 +231,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
         </div>
 
         <div className="text-center mt-6">
-          <p className="text-xs text-slate-500 leading-relaxed">
-            Portale protetto da crittografia. Seleziona un ruolo di accesso ed inserisci la password concordata.
+          <p className="text-xs text-slate-400 leading-relaxed">
+            Impresa (<span className="text-amber-400 font-bold">EDIL VANNI</span>): usa <code className="text-amber-400 font-bold bg-slate-800 px-1.5 py-0.5 rounded">vanni@2026</code> per abilitare download e stampa, oppure <code className="text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">modignani@2026</code> per sola lettura.<br />
+            Esterni (DL/CSE): usa <code className="text-amber-400 bg-slate-800 px-1.5 py-0.5 rounded">modignani@2026</code> (Sola Lettura Sicura).
           </p>
         </div>
       </div>

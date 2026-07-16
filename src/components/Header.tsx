@@ -3,10 +3,11 @@ import { HardHat, Compass, Shield, LogOut, Building2 } from 'lucide-react';
 
 interface HeaderProps {
   currentRole: UserRole;
+  canDownload?: boolean;
   onLogout: () => void;
 }
 
-export default function Header({ currentRole, onLogout }: HeaderProps) {
+export default function Header({ currentRole, canDownload = false, onLogout }: HeaderProps) {
   const getRoleDetails = (role: UserRole) => {
     switch (role) {
       case 'impresa':
@@ -57,6 +58,15 @@ export default function Header({ currentRole, onLogout }: HeaderProps) {
 
           {/* User Details & Logout Section */}
           <div className="flex items-center space-x-4">
+            {/* Download permission mode badge */}
+            <div className={`hidden md:flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+              canDownload 
+                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                : 'bg-slate-800 text-slate-400 border-slate-700/60'
+            }`}>
+              <span>{canDownload ? 'Full Access' : 'Sola Lettura'}</span>
+            </div>
+
             {/* Authenticated User Badge */}
             <div className={`hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-full border text-xs font-semibold ${details.badgeColor}`}>
               <span className={`h-2 w-2 rounded-full ${details.indicatorColor} animate-pulse`}></span>

@@ -1,6 +1,8 @@
 {
-  "name": "Portale Cantiere Aeterna",
-  "description": "Portale di accesso per l'Impresa, Direttore dei Lavori e CSE con collegamento al Fascicolo dell'Opera.",
+  "name": "Portale Cantiere Aeterna_1",
+  "description": "Portale di accesso per l\u0027Impresa, Direttore dei Lavori e CSE con collegamento al Fascicolo dell\u0027Opera.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
