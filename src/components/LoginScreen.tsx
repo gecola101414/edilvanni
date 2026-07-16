@@ -70,9 +70,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
         onLogin(selectedRole, false);
       } else {
         if (selectedRole === 'impresa') {
-          setError('Password errata. Per l\'Impresa usa "vanni@2026" (per abilitare i download) o "modignani@2026" (Sola Lettura).');
+          setError('Password errata. Per l\'Impresa inserisci la password riservata (per abilitare i download) o la password comune di Sola Lettura.');
         } else {
-          setError('Password errata. Per DL e CSE la password è "modignani@2026" (Sola Lettura).');
+          setError('Password errata. Per DL e CSE inserisci la password dedicata (Sola Lettura).');
         }
         setIsSubmitting(false);
       }
@@ -172,7 +172,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
                       2. Inserisci la Password di Accesso
                     </label>
                     <span className="text-xs text-slate-500 font-mono">
-                      {selectedRole === 'impresa' ? 'vanni@2026 o modignani@2026' : 'modignani@2026'}
+                      {selectedRole === 'impresa' ? 'Password riservata o modignani@2026' : 'modignani@2026'}
                     </span>
                   </div>
                   
@@ -232,8 +232,8 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
 
         <div className="text-center mt-6">
           <p className="text-xs text-slate-400 leading-relaxed">
-            Impresa (<span className="text-amber-400 font-bold">EDIL VANNI</span>): usa <code className="text-amber-400 font-bold bg-slate-800 px-1.5 py-0.5 rounded">vanni@2026</code> per abilitare download e stampa, oppure <code className="text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">modignani@2026</code> per sola lettura.<br />
-            Esterni (DL/CSE): usa <code className="text-amber-400 bg-slate-800 px-1.5 py-0.5 rounded">modignani@2026</code> (Sola Lettura Sicura).
+            Impresa (<span className="text-amber-400 font-bold">EDIL VANNI</span>): usa la password riservata per abilitare download e stampa, oppure la password comune per sola lettura.<br />
+            Esterni (DL/CSE): usa la password d'accesso dedicata (Sola Lettura Sicura).
           </p>
         </div>
       </div>

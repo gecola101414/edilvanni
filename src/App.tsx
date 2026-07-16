@@ -204,7 +204,7 @@ export default function App() {
         // Impresa logged in with read-only
         performLogin('impresa', false);
       } else {
-        setLoginError('Password errata per il ruolo Impresa. Usa "vanni@2026" (download abilitato) o "modignani@2026" (sola lettura).');
+        setLoginError('Password errata per il ruolo Impresa. Inserisci la password riservata (per abilitare i download) o la password di sola lettura.');
       }
     } else {
       // For DL or CSE, check dedicated passwords
@@ -544,11 +544,11 @@ export default function App() {
                     <span className="font-bold text-[11px] text-slate-300 block uppercase tracking-wider">Note Autorizzative:</span>
                     {selectedRoleForLogin === 'impresa' ? (
                       <p>
-                        Usa la password <code className="text-amber-400 font-bold bg-slate-900 px-1 py-0.5 rounded">vanni@2026</code> per abilitare la stampa e il download di file e tavole grafiche. In alternativa, puoi usare <code className="text-slate-300 bg-slate-900 px-1 py-0.5 rounded">modignani@2026</code> per accedere in sola lettura protetta.
+                        Usa la tua password riservata di Impresa per abilitare la stampa e il download di file e tavole grafiche. In alternativa, puoi usare la password comune di Sola Lettura per accedere in sola lettura protetta.
                       </p>
                     ) : (
                       <p>
-                        La password d'accesso dedicata è <code className="text-amber-400 bg-slate-900 px-1 py-0.5 rounded">modignani@2026</code>. Questo ruolo accede in modalità Sola Lettura Sicura (copia, stampa e download sono bloccati).
+                        Inserisci la password d'accesso dedicata fornita per questo cantiere. Questo ruolo accede in modalità Sola Lettura Sicura (copia, stampa e download sono bloccati).
                       </p>
                     )}
                   </div>
